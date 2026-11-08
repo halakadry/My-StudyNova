@@ -799,4 +799,59 @@ Object.assign(translations.ar, {
   tabLabel: 'التبويب',
   reportSent: 'شكرًا! تم إرسال رسالتك. سترى ردنا في تبويب "الرسائل".',
 });
+// Two-step verification (email code)
+Object.assign(translations.en, {
+  verifyTitle: 'Check your email',
+  verifyHint: 'We sent a 6-digit code to {email}. Enter it to continue.',
+  codeLabel: 'Verification code',
+  verifyBtn: 'Verify',
+  verifying: 'Checking…',
+  rememberDevice: 'Remember this device for 7 days',
+  resendCode: 'Send a new code',
+  resendIn: 'Send a new code in {n}s',
+  codeSent: 'A new code was sent.',
+  checkSpam: "Didn't get it? Check your spam folder.",
+  errCodeWrong: 'Wrong code. {n} attempt(s) left.',
+  errCodeExpired: 'This code has expired. Send a new one.',
+  errCodeTooMany: 'Too many attempts. Send a new code.',
+  errCodeSend: 'Could not send the code. Please try again.',
+  errCodeWait: 'Please wait a minute before asking for a new code.',
+});
+
+Object.assign(translations.he, {
+  verifyTitle: 'בדקו את המייל',
+  verifyHint: 'שלחנו קוד בן 6 ספרות אל {email}. הזינו אותו כדי להמשיך.',
+  codeLabel: 'קוד אימות',
+  verifyBtn: 'אימות',
+  verifying: 'בודק…',
+  rememberDevice: 'לזכור את המכשיר הזה ל־7 ימים',
+  resendCode: 'שליחת קוד חדש',
+  resendIn: 'שליחת קוד חדש בעוד {n} שניות',
+  codeSent: 'נשלח קוד חדש.',
+  checkSpam: 'לא קיבלתם? בדקו בתיקיית הספאם.',
+  errCodeWrong: 'קוד שגוי. נותרו {n} ניסיונות.',
+  errCodeExpired: 'תוקף הקוד פג. שלחו קוד חדש.',
+  errCodeTooMany: 'יותר מדי ניסיונות. שלחו קוד חדש.',
+  errCodeSend: 'לא ניתן לשלוח את הקוד. נסו שוב.',
+  errCodeWait: 'יש להמתין דקה לפני בקשת קוד חדש.',
+});
+
+Object.assign(translations.ar, {
+  verifyTitle: 'تحقق من بريدك الإلكتروني',
+  verifyHint: 'أرسلنا رمزًا من 6 أرقام إلى {email}. أدخله للمتابعة.',
+  codeLabel: 'رمز التحقق',
+  verifyBtn: 'تحقق',
+  verifying: 'جارٍ التحقق…',
+  rememberDevice: 'تذكّر هذا الجهاز لمدة 7 أيام',
+  resendCode: 'إرسال رمز جديد',
+  resendIn: 'إرسال رمز جديد بعد {n} ث',
+  codeSent: 'تم إرسال رمز جديد.',
+  checkSpam: 'لم يصلك؟ تحقق من مجلد الرسائل غير المرغوب فيها.',
+  errCodeWrong: 'رمز خاطئ. تبقّى {n} محاولات.',
+  errCodeExpired: 'انتهت صلاحية الرمز. أرسل رمزًا جديدًا.',
+  errCodeTooMany: 'محاولات كثيرة جدًا. أرسل رمزًا جديدًا.',
+  errCodeSend: 'تعذّر إرسال الرمز. حاول مرة أخرى.',
+  errCodeWait: 'يرجى الانتظار دقيقة قبل طلب رمز جديد.',
+});
+
 export default translations;

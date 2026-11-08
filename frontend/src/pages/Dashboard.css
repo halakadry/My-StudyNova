@@ -1355,3 +1355,36 @@ body:has(.db-page) {
   gap: 10px;
   padding: 0 14px 14px;
 }
+/* ---------- Two-step verification screen ---------- */
+
+.db-verify {
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 48px 16px;
+}
+
+.db-verify-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.db-verify-card {
+  padding: 28px;
+}
+
+.db-code-input {
+  font-family: var(--db-sans);
+  font-size: 26px;
+  letter-spacing: 0.4em;
+  text-align: center;
+}
+
+.db-verify-links {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}

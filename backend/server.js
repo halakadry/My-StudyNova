@@ -14,8 +14,9 @@ initializeApp({
   credential: cert(serviceAccount)
 });
 
-// Loaded after initializeApp, because it uses Firebase
+// Loaded after initializeApp, because they use Firebase
 const { requireAuth, requireUser } = require('./middleware/auth');
+const { requireTwoFactor } = require('./middleware/twoFactor');
 
 const app = express();
 
@@ -27,10 +28,13 @@ const allowedOrigins = process.env.CLIENT_URL
 app.use(cors({ origin: allowedOrigins }));
 app.use(express.json());
 
-// Every API route needs a valid login. Only /users works before the profile exists (sign-up).
-const loggedIn = [requireAuth, requireUser];
+// Every data route needs: a valid login + a verified device (email code) + an existing profile
+const loggedIn = [requireAuth, requireTwoFactor, requireUser];
 
+// Profile sync and the verification code itself only need a valid login
 app.use('/api/users', requireAuth, require('./routes/users'));
+app.use('/api/2fa', requireAuth, require('./routes/twoFactor'));
+
 app.use('/api/tasks', loggedIn, require('./routes/tasks'));
 app.use('/api/exams', loggedIn, require('./routes/exams'));
 app.use('/api/schedule', loggedIn, require('./routes/schedule'));
