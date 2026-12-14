@@ -19,6 +19,12 @@ const scheduleSchema = new mongoose.Schema({
     totalHours: Number,
     excessHours: Number
   }],
+  // Hours that could not fit before the deadline (shown as a warning to the student)
+  unscheduled: [{
+    task: String,
+    missingHours: Number,
+    lastDay: String
+  }],
   isOverloaded: { type: Boolean, default: false },
   reliableSchedule: { type: Boolean, default: true }
 }, { timestamps: true });
