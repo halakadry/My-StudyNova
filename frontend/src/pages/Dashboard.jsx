@@ -23,6 +23,25 @@ const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 
 const DIFFICULTIES = ['Easy', 'Medium', 'Hard'];
 const BASE_TABS = ['overview', 'work', 'schedule', 'analytics', 'assistant', 'summarize', 'messages', 'settings'];
 
+// Warning shown when some hours cannot fit before a deadline
+const NOT_ENOUGH_TIME = {
+  en: {
+    title: '⚠ Not enough time before the deadline',
+    line: (h, d) => `${h}h could not be scheduled (deadline ${d})`,
+    tip: 'Try moving the deadline, freeing more time in your routine, or lowering the hours.',
+  },
+  he: {
+    title: '⚠ אין מספיק זמן עד הדדליין',
+    line: (h, d) => `לא ניתן היה לשבץ ${h} שעות (דדליין ${d})`,
+    tip: 'נסו להזיז את הדדליין, לפנות עוד זמן בשגרה או להוריד את מספר השעות.',
+  },
+  ar: {
+    title: '⚠ لا يوجد وقت كافٍ قبل الموعد النهائي',
+    line: (h, d) => `لم يمكن جدولة ${h} ساعات (الموعد النهائي ${d})`,
+    tip: 'جرّب تأجيل الموعد النهائي، أو توفير وقت أكثر في روتينك، أو تقليل عدد الساعات.',
+  },
+};
+
 function toDateString(d) {
   const y = d.getFullYear();
   const m = String(d.getMonth() + 1).padStart(2, '0');
@@ -692,8 +711,26 @@ function Dashboard({ dbUser }) {
               </div>
             </div>
 
-            {schedule?.isOverloaded && (
+            {schedule?.overloadedDays?.length > 0 && (
               <div className="db-error">{t('overload', { n: schedule.overloadedDays.length })}</div>
+            )}
+
+            {schedule?.unscheduled?.length > 0 && (
+              <div className="db-error" dir={dir}>
+                <strong>{NOT_ENOUGH_TIME[lang]?.title || NOT_ENOUGH_TIME.en.title}</strong>
+                <ul style={{ margin: '6px 0', paddingInlineStart: 20 }}>
+                  {schedule.unscheduled.map((u) => (
+                    <li key={u.task}>
+                      <b dir="auto">{u.task}</b>:{' '}
+                      {(NOT_ENOUGH_TIME[lang] || NOT_ENOUGH_TIME.en).line(
+                        u.missingHours,
+                        u.lastDay.split('-').reverse().join('/')
+                      )}
+                    </li>
+                  ))}
+                </ul>
+                <span>{NOT_ENOUGH_TIME[lang]?.tip || NOT_ENOUGH_TIME.en.tip}</span>
+              </div>
             )}
 
             {!schedule?.entries && <p className="db-empty">{t('noSchedule')}</p>}
